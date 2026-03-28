@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Painel Futebol Live</title>
+</head>
+<body style="background:#0b1220;color:white;font-family:sans-serif">
+
+<h1>Painel Futebol Live (Sem API paga)</h1>
+<button onclick="load()">Atualizar</button>
+
+<div id="games"></div>
+
+<script>
+async function load() {
+  const res = await fetch("/api/live");
+  const data = await res.json();
+
+  const el = document.getElementById("games");
+  el.innerHTML = "<h3>Fonte: " + data.source + "</h3>";
+
+  data.games.forEach(g => {
+    el.innerHTML += `
+      <div style="margin:10px;padding:10px;border:1px solid #333">
+        <b>${g.home} x ${g.away}</b><br/>
+        ${g.score} | ${g.minute}<br/>
+        <small>${g.league}</small>
+      </div>
+    `;
+  });
+}
+
+load();
+</script>
+
+</body>
+</html>
